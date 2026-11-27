@@ -1,4 +1,5 @@
 ---
+import fixelDisplay from "../assets/fonts/FixelDisplay-Medium.woff2?url";
 import Base from "../layouts/Base.astro";
 import "../styles/site.css";
 import Header from "../components/Header.astro";
@@ -32,7 +33,7 @@ const jsonLd = {
 ---
 <Base lang="uk" title={title} description={description}>
   <Fragment slot="head">
-    <link rel="preload" href="/fonts/FixelDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fixelDisplay} as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
   <Header slot="header" />
