@@ -1,0 +1,20 @@
+---
+// U-R002: bottom bar on phones, shown after the first screen (without JS it is always there).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<nav class="mbar" aria-label="Швидкий звʼязок" data-rec="U-R002,S-GR001" data-mbar>
+  <a class="mbar__btn mbar__btn--call" href={contacts.tel}><Icon name="phone" /><span>Подзвонити</span></a>
+  <a class="mbar__btn mbar__btn--route" href={contacts.map} target="_blank" rel="noopener"><Icon name="route" /><span>Маршрут</span></a>
+</nav>
+
+<style>
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; height: var(--mbar-h); padding-bottom: env(safe-area-inset-bottom); background: var(--color-deepest); transition: transform 300ms var(--ease-out); }
+  :global(.js) .mbar:not(.is-shown) { transform: translateY(110%); }
+  .mbar__btn { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; font-weight: 500; font-size: var(--fs-5); text-decoration: none; }
+  .mbar__btn--call { background: var(--color-brand); color: var(--color-on-dark); }
+  .mbar__btn--route { background: transparent; color: var(--color-on-dark); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-on-dark) 40%, transparent); }
+  .mbar__btn:focus-visible { outline: 2px solid var(--color-accent-dark); outline-offset: -4px; }
+  @media (min-width: 1024px) { .mbar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
+</style>

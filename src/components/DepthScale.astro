@@ -1,0 +1,41 @@
+---
+// Depth scale (≥1200 px): five layers as anchors; the marker follows the current section (effect 2).
+import { nav } from "../data/site";
+const layers = ["surface", "dermis", "deep", "brand", "deepest"];
+---
+<nav class="depth" aria-label="Глибина сторінки" data-depth>
+  <ol>
+    {nav.map((n, i) => (
+      <li class={`depth__seg depth__seg--${layers[i]}`}>
+        <a href={n.href} data-depth-link={n.href.slice(1)}><span class="depth__label">{n.label}</span></a>
+      </li>
+    ))}
+  </ol>
+  <span class="depth__marker" aria-hidden="true"></span>
+</nav>
+
+<style>
+  .depth { display: none; }
+  @media (min-width: 1200px) {
+    :global(.js) .depth { display: block; }
+    .depth { position: fixed; left: 16px; top: 50%; z-index: 40; transform: translateY(-50%); --seg: 44px; }
+    .depth ol { list-style: none; margin: 0; padding: 0; }
+    .depth__seg a { position: relative; display: block; width: 28px; height: var(--seg); }
+    .depth__seg a::before { content: ""; position: absolute; left: 10px; top: 2px; bottom: 2px; width: 6px; background: var(--seg-bg); box-shadow: 0 0 0 1px var(--color-muted); }
+    .depth__seg--surface { --seg-bg: var(--color-surface); }
+    .depth__seg--dermis { --seg-bg: var(--color-dermis); }
+    .depth__seg--deep { --seg-bg: var(--color-deep); }
+    .depth__seg--brand { --seg-bg: var(--color-brand); }
+    .depth__seg--deepest { --seg-bg: var(--color-deepest); }
+    .depth__label { position: absolute; left: 32px; top: 50%; white-space: nowrap; padding: .3rem .55rem; font-size: .8125rem; line-height: 1.2; background: var(--color-ink); color: var(--color-on-dark); border-radius: var(--radius); transform: translate(-4px, -50%); pointer-events: none; transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+    :global(.js) .depth__label { opacity: 0; }
+    .depth__seg a:hover .depth__label, .depth__seg a:focus-visible .depth__label { opacity: 1; transform: translate(0, -50%); }
+    .depth__seg a:focus-visible { outline: 2px solid var(--color-accent-light); outline-offset: 0; }
+    .depth__marker { position: absolute; left: 4px; top: 0; width: 18px; height: 3px; margin-top: calc(var(--seg) / 2 - 1.5px); background: var(--color-accent-light); transform: translateY(calc(var(--at, 0) * var(--seg))); transition: transform 300ms var(--ease-out), background-color var(--dur-fast) var(--ease-out); pointer-events: none; }
+    :global([data-tone-page="dark"]) .depth__marker { background: var(--color-accent-dark); }
+    .depth:not(.is-live) .depth__marker { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .depth__marker, .depth__label { transition: none; }
+  }
+</style>

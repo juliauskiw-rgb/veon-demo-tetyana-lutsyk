@@ -1,0 +1,89 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { nav, contacts } from "../data/site";
+const mobileNav = [...nav.slice(0, 4), { href: "#shkola", label: "Школа і сертифікати" }, nav[4]];
+---
+<header class="hdr" data-tone="light">
+  <div class="hdr__in container">
+    <a class="hdr__logo" href="#top" aria-label="На початок сторінки"><Logo /></a>
+
+    <nav class="hdr__nav" aria-label="Розділи сторінки" data-rec="U-R004">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} data-nav={n.href.slice(1)}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a class="hdr__call" href={contacts.tel} data-rec="U-R001,U-R008">
+      <Icon name="phone" />
+      <span class="hdr__call-text"><span class="hdr__call-main">Записатися</span><span class="hdr__call-num">{contacts.phoneShort}</span></span>
+      <span class="hdr__call-short">Подзвонити</span>
+    </a>
+
+    <details class="hdr__menu" data-menu>
+      <summary aria-label="Меню"><Icon name="menu" size={24} class="i-open" /><Icon name="close" size={24} class="i-close" /></summary>
+      <div class="hdr__sheet">
+        <ul>
+          {mobileNav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+        <div class="hdr__sheet-contacts">
+          <a class="hdr__sheet-tel" href={contacts.tel}>{contacts.phoneText}</a>
+          <p>{contacts.hoursLine}</p>
+          <p>{contacts.address}, {contacts.city}</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h); background: var(--color-surface); color: var(--color-ink); box-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 12%, transparent); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); --focus: var(--color-accent-light); }
+  .hdr[data-tone="dark"] { background: var(--color-brand); color: var(--color-on-dark); box-shadow: 0 1px 0 color-mix(in srgb, var(--color-on-dark) 14%, transparent); --focus: var(--color-accent-dark); }
+  .hdr :focus-visible { outline-color: var(--focus); }
+  .hdr__in { height: 100%; display: flex; align-items: center; gap: 1rem; }
+  .hdr__logo { display: inline-flex; align-items: center; min-height: 44px; color: inherit; --logo-w: 112px; margin-right: auto; }
+  .hdr__nav { display: none; }
+  .hdr__nav ul { display: flex; gap: clamp(1rem, 2vw, 2rem); list-style: none; margin: 0; padding: 0; }
+  .hdr__nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-6); font-weight: 500; text-decoration: none; color: inherit; }
+  .hdr__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--focus); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-out); }
+  .hdr__nav a:hover::after, .hdr__nav a[aria-current="true"]::after { transform: scaleX(1); }
+
+  .hdr__call { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem; border-radius: var(--radius); background: var(--color-brand); color: var(--color-on-dark); text-decoration: none; font-weight: 500; font-size: var(--fs-6); transition: background-color var(--dur-fast) var(--ease-out), transform 120ms var(--ease-out); }
+  .hdr__call:hover { background: var(--color-deep); }
+  .hdr__call:active { transform: scale(.98); }
+  .hdr[data-tone="dark"] .hdr__call { background: var(--color-on-dark); color: var(--color-brand); }
+  .hdr[data-tone="dark"] .hdr__call:hover { background: var(--color-dermis); }
+  .hdr__call-text { display: none; }
+  .hdr__call-main { display: block; line-height: 1.1; }
+  .hdr__call-num { font-variant-numeric: proportional-nums; display: block; font-size: .8125rem; font-weight: 400; line-height: 1.2; }
+
+  .hdr__menu { position: static; }
+  .hdr__menu summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; border-radius: var(--radius); }
+  .hdr__menu summary::-webkit-details-marker { display: none; }
+  .hdr__menu :global(.i-close) { display: none; }
+  .hdr__menu[open] :global(.i-open) { display: none; }
+  .hdr__menu[open] :global(.i-close) { display: block; }
+  .hdr__menu:not([open]) .hdr__sheet { display: none; }
+  .hdr__sheet { position: absolute; left: 0; right: 0; top: var(--header-h); max-height: calc(100svh - var(--header-h)); overflow-y: auto; background: var(--color-surface); color: var(--color-ink); padding: 1rem var(--space) 2rem; box-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 12%, transparent); --focus: var(--color-accent-light); }
+  .hdr__sheet ul { list-style: none; margin: 0; padding: 0; }
+  .hdr__sheet li a { display: flex; align-items: center; min-height: 56px; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-4); text-decoration: none; color: inherit; border-bottom: 1px solid var(--color-dermis); }
+  .hdr__sheet-contacts { margin-top: 1.5rem; font-size: var(--fs-6); color: var(--color-muted); }
+  .hdr__sheet-contacts p { margin: .25rem 0 0; }
+  .hdr__sheet-tel { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-4); font-weight: 500; color: var(--color-ink); text-decoration: none; }
+
+  @media (max-width: 359px) {
+    .hdr__logo { --logo-w: 92px; }
+    .hdr__call { padding: 0 .65rem; }
+  }
+  @media (min-width: 1024px) {
+    .hdr__logo { --logo-w: 132px; margin-right: 0; }
+    .hdr__nav { display: block; margin-inline: auto; }
+    .hdr__menu { display: none; }
+    .hdr__call { min-height: 52px; padding: 0 1.25rem; gap: .75rem; }
+    .hdr__call-text { display: block; }
+    .hdr__call-short { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hdr__call:active { transform: none; }
+  }
+</style>

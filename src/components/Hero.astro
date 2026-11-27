@@ -1,0 +1,98 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+const H1 = "Естетична медицина й дерматологія у Львові — від поверхні шкіри до її глибини";
+const bands = [
+  { href: "#problemy", label: "З чим звертаються", tone: "dermis" },
+  { href: "#poslugy", label: "Процедури і ціни", tone: "deep" },
+  { href: "#likari", label: "Лікарі", tone: "brand" },
+  { href: "#obladnannya", label: "Апарати — до SMAS", tone: "deepest" },
+];
+---
+<Section id="hero" class="hero layer layer--surface" rec="U-R013">
+  <div class="hero__body container">
+    <h1 class="hero__title">{H1}</h1>
+    <div class="hero__row">
+      <p class="hero__lead">Центр заснувала лікар дерматовенеролог Тетяна Луцик: тут приймають дерматологи, гінеколог, трихолог, подолог і косметологи.</p>
+      <div class="hero__act" data-rec="U-R001,S-GR001,S-MR003">
+        <div class="hero__btns">
+          <CallButton rec="U-R001,U-R008" class="hero__call" />
+          <a class="link hero__pick" href="#problemy">Обрати проблему</a>
+        </div>
+        <p class="hero__meta">
+          <a class="hero__num" href={contacts.tel}>{contacts.phoneText}</a>
+          <span class="hero__hours"><span class="today" data-today></span>{contacts.hoursLine}</span>
+          <span>{contacts.address}, {contacts.city}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <nav class="slice" aria-label="Розділи сторінки за глибиною">
+    <ul>
+      {bands.map((b, i) => (
+        <li class={`slice__band slice__band--${b.tone}`} style={`--i:${i}`}>
+          <a href={b.href}><span class="container slice__in"><span>{b.label}</span><Icon name="arrow" class="slice__go" /></span></a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</Section>
+
+<style>
+  :global(.hero) { padding-top: calc(var(--header-h) + clamp(1.5rem, 1rem + 1.2vw, 2.25rem)); display: flex; flex-direction: column; }
+  .hero__body { flex: 1; display: flex; flex-direction: column; }
+  .hero__title { font-size: var(--fs-1); max-width: 21ch; margin: 0; }
+  .hero__row { display: grid; gap: 1.25rem; margin-top: 1.25rem; padding-bottom: 1.75rem; }
+  .hero__lead { margin: 0; font-size: var(--fs-5); color: var(--color-muted); max-width: 46ch; }
+  .hero__act { display: grid; gap: .75rem; justify-items: start; }
+  .hero__btns { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; width: 100%; }
+  .hero__act :global(.hero__call) { width: 100%; }
+  .hero__meta { margin: 0; display: grid; gap: .125rem; font-size: var(--fs-6); color: var(--color-muted); }
+  .hero__num { white-space: nowrap; justify-self: start; display: inline-flex; align-items: center; min-height: 32px; font-size: var(--fs-5); font-weight: 500; color: var(--color-ink); text-decoration: none; }
+  .hero__num:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .today:empty { display: none; }
+  .today { display: block; color: var(--color-ink); font-weight: 500; }
+  .hero__pick { min-height: 44px; }
+
+  .slice ul { list-style: none; margin: 0; padding: 0; }
+  .slice__band a { display: block; text-decoration: none; color: var(--band-fg); background: var(--band-bg); transform-origin: left center; }
+  :global(.slice__go) { transform: rotate(90deg); flex: none; }
+  .slice__in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; font-weight: 500; font-size: var(--fs-6); }
+  .slice__band a { height: var(--band-h); }
+  .slice__band--dermis { --band-bg: var(--color-dermis); --band-fg: var(--color-ink); --band-h: 48px; }
+  .slice__band--deep { --band-bg: var(--color-deep); --band-fg: var(--color-on-dark); --band-h: 52px; }
+  .slice__band--brand { --band-bg: var(--color-brand); --band-fg: var(--color-on-dark); --band-h: 56px; }
+  .slice__band--deepest { --band-bg: var(--color-deepest); --band-fg: var(--color-on-dark); --band-h: 64px; }
+  .slice__band a :global(.icon) { transition: transform var(--dur-fast) var(--ease-out); }
+  .slice__band a:hover :global(.icon) { transform: translateY(3px); }
+  .slice__band a:hover .slice__in > span { text-decoration: underline; text-underline-offset: 4px; }
+  .slice__band a:focus-visible { outline-offset: -4px; outline-color: var(--color-accent-dark); }
+  .slice__band--dermis a:focus-visible { outline-color: var(--color-accent-light); }
+
+  /* Effect 1: the slice settles (scaleX from the left edge); text and the call button are never delayed */
+  @keyframes slice-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  :global(.js) .slice__band a { animation: slice-in 600ms var(--ease-out) both; animation-delay: calc(var(--i) * 80ms + 120ms); }
+
+  @media (min-width: 768px) {
+    .hero__act :global(.hero__call) { width: auto; }
+  }
+  @media (min-width: 1024px) {
+    :global(.hero) { min-height: max(100svh, 720px); }
+    .hero__title { max-width: none; width: calc(75% - var(--gap)); }
+    .hero__row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; margin-top: clamp(1.25rem, 2.5vh, 2rem); padding-bottom: 2rem; }
+    .hero__lead { grid-column: 1 / span 6; }
+    .slice { margin-top: auto; }
+    .hero__act { grid-column: 8 / span 5; }
+    .slice__in { font-size: var(--fs-5); }
+    .slice__band--dermis { --band-h: 44px; }
+    .slice__band--deep { --band-h: 48px; }
+    .slice__band--brand { --band-h: 52px; }
+    .slice__band--deepest { --band-h: 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .slice__band a { animation: none; }
+    .slice__band a:hover :global(.icon) { transform: none; }
+  }
+</style>

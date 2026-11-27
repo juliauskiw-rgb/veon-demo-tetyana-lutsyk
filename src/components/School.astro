@@ -1,0 +1,62 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
+import { NOTE, contacts } from "../data/site";
+// C-F012, company.business_lines
+---
+<Section id="shkola" class="section layer layer--brand school" label="Lutsyk School і подарункові сертифікати">
+  <div class="container school__in">
+    <div class="section__head">
+      <h2>Lutsyk School і подарункові сертифікати</h2>
+    </div>
+    <div class="school__grid">
+      <article class="course">
+        <h3>Базовий курс косметолога</h3>
+        <p class="course__for">Без медичної освіти</p>
+        <dl class="facts">
+          <div><dt>Група</dt><dd class="num">6–12 осіб</dd></div>
+          <div><dt>Тривалість</dt><dd class="num">близько 1,5 місяця</dd></div>
+          <div><dt>Теорія і практика</dt><dd class="num">40% / 60%</dd></div>
+        </dl>
+        <p class="course__more">Навчання на косметиці HoLy Land, після курсу — диплом.</p>
+      </article>
+      <article class="course">
+        <h3>Курс інʼєкцій для лікарів</h3>
+        <p class="course__for">Одноденний курс</p>
+        <dl class="facts">
+          <div><dt>Тривалість</dt><dd class="num">7 годин</dd></div>
+          <div><dt>Формат</dt><dd>індивідуально</dd></div>
+          <div><dt>Вартість</dt><dd>за домовленістю</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="school__cert">У центрі є подарункові сертифікати, деталі можна дізнатися за телефоном. <FutureLink note={NOTE}>Положення про сертифікати</FutureLink></p>
+    <div class="section__foot">
+      <CallButton />
+      <a class="link" href={contacts.mailto}><Icon name="mail" />{contacts.email}</a>
+      <FutureLink note={NOTE}>Детальніше про школу</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.school) { padding-top: 0; }
+  .school__in { border-top: 1px solid color-mix(in srgb, var(--color-on-dark) 24%, transparent); padding-top: 5rem; }
+  .school__grid { display: grid; gap: 3rem var(--gap); }
+  .course h3 { font-size: var(--fs-3); }
+  .course__for { margin: .5rem 0 0; }
+  .facts { margin: 1.75rem 0 0; display: grid; gap: 1.25rem; }
+  .facts div { display: grid; gap: .125rem; }
+  .facts dt { font-size: var(--fs-6); }
+  .facts dd { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-2); line-height: 1.05; }
+  .course__more { margin: 1.5rem 0 0; }
+  .school__cert { margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0; font-size: var(--fs-4); max-width: 48ch; }
+  .school__cert :global(.future-link) { font-size: var(--fs-5); }
+  .section__foot .link { overflow-wrap: anywhere; min-height: 44px; }
+
+  @media (min-width: 768px) {
+    .school__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

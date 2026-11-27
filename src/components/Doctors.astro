@@ -1,0 +1,61 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallButton from "./CallButton.astro";
+import { founder, team, NOTE, contacts } from "../data/site";
+---
+<Section id="likari" class="section layer layer--deep doctors" rec="U-R010,U-R006" label="Лікарі">
+  <div class="container doctors__grid">
+    <div class="doctors__founder" data-rec="U-R010">
+      <h2 class="doctors__h2">Лікарі</h2>
+      <figure class="doctors__photo">
+        <img src="/img/tetyana-lutsyk-320.webp" srcset="/img/tetyana-lutsyk-320.webp 320w, /img/tetyana-lutsyk-432.webp 432w" sizes="(min-width: 1024px) 320px, min(320px, 100vw - 40px)" width="320" height="400" loading="lazy" decoding="async" alt="Тетяна Луцик, засновниця центру, у робочій формі" />
+      </figure>
+      <h3 class="doctors__name">{founder.name}</h3>
+      <p class="doctors__role">{founder.role}</p>
+      <blockquote class="doctors__quote"><p>«У нашому центрі ми оновлюємо зовнішність, даємо красу і молодість. Усе це комфортно та швидко робиться руками професіоналів»</p><footer>Тетяна Луцик</footer></blockquote>
+    </div>
+
+    <div class="doctors__team">
+      <ul class="roster" data-rec="U-R006" aria-label="Спеціалісти центру">
+        {team.map((p) => (
+          <li><span class="roster__name">{p.name}</span><span class="roster__role">{p.role}</span></li>
+        ))}
+        <li class="roster__license" data-rec="U-R010"><FutureLink note={NOTE}>Ліцензія МОЗ України</FutureLink></li>
+      </ul>
+      <div class="section__foot">
+        <CallButton />
+        <FutureLink note={NOTE}>Усі спеціалісти</FutureLink>
+        <p class="hours">{contacts.hoursLine}</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .doctors__grid { display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4rem); }
+  .doctors__h2 { margin-bottom: 2rem; }
+  .doctors__photo { margin: 0 0 1.5rem; width: min(320px, 100%); aspect-ratio: 4 / 5; background: var(--color-brand); }
+  .doctors__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .doctors__name { font-size: var(--fs-3); }
+  .doctors__role { margin: .5rem 0 0; max-width: 34ch; }
+
+  .roster { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem 2rem; }
+  .roster li { display: grid; gap: .125rem; min-width: 0; }
+  .roster__name { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-4); line-height: 1.25; }
+  .roster__role { font-size: var(--fs-6); }
+  .roster__license { align-content: center; font-size: var(--fs-4); font-weight: 500; border-top: 1px solid color-mix(in srgb, var(--color-on-dark) 24%, transparent); padding-top: 1rem; }
+  .doctors__quote { margin: 2rem 0 0; max-width: 28ch; }
+  .doctors__quote p { margin: 0; font-family: var(--font-voice); font-style: italic; font-weight: 400; font-size: var(--fs-voice); line-height: 1.25; }
+  .doctors__quote footer { margin-top: .75rem; font-size: var(--fs-6); }
+
+  @media (min-width: 768px) {
+    .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .roster li:last-child { margin-top: 0; }
+  }
+  @media (min-width: 1024px) {
+    .doctors__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .doctors__founder { grid-column: 1 / span 4; }
+    .doctors__team { grid-column: 6 / span 7; padding-top: calc(var(--fs-2) * 1.08 + 2rem); }
+  }
+</style>

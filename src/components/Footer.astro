@@ -1,0 +1,63 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, NOTE } from "../data/site";
+const future = ["Послуги", "Проблеми", "Спеціалісти", "Обладнання", "Lutsyk School", "Сертифікати", "Блог", "Ліцензія МОЗ", "Політика конфіденційності"];
+---
+<footer id="footer" class="layer layer--deepest ftr">
+  <div class="container ftr__grid">
+    <div class="ftr__brand">
+      <a href="#top" class="ftr__logo" aria-label="На початок сторінки"><Logo /></a>
+      <p>{contacts.name}</p>
+    </div>
+    <div class="ftr__col ftr__col--contacts">
+      <p class="ftr__h">Контакти</p>
+      <ul>
+        <li><a href={contacts.tel}>{contacts.phoneText}</a></li>
+        <li><a href={contacts.mailto}>{contacts.email}</a></li>
+        <li><a href={contacts.map} target="_blank" rel="noopener">{contacts.address}, {contacts.city}</a></li>
+        <li>{contacts.hoursLine}</li>
+      </ul>
+    </div>
+    <div class="ftr__col ftr__col--future">
+      <p class="ftr__h">Розділи сайту</p>
+      <ul>
+        {future.map((f) => <li><FutureLink note={NOTE}>{f}</FutureLink></li>)}
+      </ul>
+    </div>
+    <div class="ftr__bottom">
+      <ul class="ftr__social">
+        <li><a href={contacts.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={contacts.facebook} target="_blank" rel="noopener" data-rec="C-R006">Facebook</a></li>
+      </ul>
+      <p>© 2026 {contacts.name}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { padding: clamp(3.5rem, 3rem + 2vw, 5rem) 0 2rem; border-top: 1px solid color-mix(in srgb, var(--color-on-dark) 16%, transparent); font-size: var(--fs-6); }
+  .ftr__grid { display: grid; gap: 2.5rem var(--gap); }
+  .ftr__logo { display: inline-flex; color: inherit; --logo-w: 150px; min-height: 44px; align-items: center; }
+  .ftr__brand p { margin: 1rem 0 0; max-width: 30ch; }
+  .ftr__h { margin: 0 0 .75rem; font-weight: 500; font-size: var(--fs-5); }
+  .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .125rem; }
+  .ftr li { min-height: 36px; display: flex; align-items: center; min-width: 0; }
+  .ftr a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; overflow-wrap: anywhere; }
+  .ftr a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ftr :global(.future-link) { min-height: 36px; }
+  .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding-top: 2rem; border-top: 1px solid color-mix(in srgb, var(--color-on-dark) 16%, transparent); }
+  .ftr__bottom p { margin: 0; }
+  .ftr .ftr__social { display: flex; gap: 1.5rem; }
+
+  @media (min-width: 768px) {
+    .ftr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ftr__bottom { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .ftr__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .ftr__brand { grid-column: 1 / span 4; }
+    .ftr__col--contacts { grid-column: 5 / span 4; }
+    .ftr__col--future { grid-column: 9 / span 4; }
+  }
+</style>

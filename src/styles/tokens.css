@@ -1,0 +1,68 @@
+/* Hallmark · shape: layered descent (surface to depth) · genre: editorial · theme: custom · job: book · idea: "Від поверхні до глибини: сторінка як зріз шкіри, від того, що видно в дзеркалі, до лікаря й апарата на потрібній глибині" · vibe: "точна лікарська естетика, спуск від фарфору до шоколаду"
+ * paper: #F7F3F0 · accent: #A3364A · display: Fixel Display · body: Fixel Text · hero: typographic H1 on 9 columns, call column bottom right, slice of 4 depth bands as anchors · nav: visible anchors + call button with number + depth scale · footer: deepest layer with contacts and future pages · imagery: client photos · signature: the slice and the descent to Ulthera and the address
+ * axes: light/grotesk/chromatic-red · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V (only one real client photo, low resolution), portrait kept at 320 px and the rest carried by type and the layer system */
+/* Hallmark · answer F4 · .layer--deep .btn--primary is the same primary inverted on dark layers (concept «Кнопки»: на тёмных слоях — инверсия), one primary recipe per layer */
+/* Hallmark · answer F6 · phone numbers keep proportional figures: Fixel tabular figures switch to a slashed zero that reads as Ø in a phone number */
+/* Hallmark · answer F20 · the roster is the 11 specialists listed on the client's site (C-F006); the count is a fact, not a layout choice */
+/* Hallmark · answer 28a · the founder portrait sits in the fourth section, far below the fold; the LCP element is the H1 */
+/* Hallmark · answer F4 (mobile bar) · call and route are two equal actions of the U-R002 bar; route is the light inverse of call */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): fill it from design/concept.md; waivers go right below it. */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+
+@font-face { font-family: "Fixel Display"; src: url("/fonts/FixelDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("/fonts/FixelText-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("/fonts/FixelText-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Piazzolla"; src: url("/fonts/piazzolla-cyrillic-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Piazzolla"; src: url("/fonts/piazzolla-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  /* Layers: from the surface down to the deepest */
+  --color-surface: #F7F3F0;
+  --color-dermis: #EBDFD9;
+  --color-deep: #6B3B35;
+  --color-brand: #3B221D;
+  --color-deepest: #24140F;
+  /* Text and accents */
+  --color-ink: #2B1915;
+  --color-muted: #6A5651;
+  --color-on-dark: #F7F3F0;
+  --color-accent-light: #A3364A;
+  --color-accent-dark: #F0A7B1;
+
+  /* Base names used by global.css */
+  --color-bg: var(--color-surface);
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-accent-light);
+
+  --font-display: "Fixel Display", "Fixel Text", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, sans-serif;
+  --font-voice: "Piazzolla", Georgia, serif;
+
+  /* Type scale (desktop / 390): 88/40 · 56/32 · 36/26 · 24/20 · 18/17 · 15/14 */
+  --fs-1: clamp(2.5rem, 1.55rem + 3.7vw, 5.25rem);
+  --fs-2: clamp(2rem, 1.45rem + 2.1vw, 3.5rem);
+  --fs-3: clamp(1.625rem, 1.4rem + 0.9vw, 2.25rem);
+  --fs-4: clamp(1.25rem, 1.16rem + 0.35vw, 1.5rem);
+  --fs-5: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
+  --fs-6: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --fs-voice: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --fs-address: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+
+  --radius: 2px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+
+  --space: clamp(1.25rem, 0.4rem + 3.4vw, 3rem);
+  --gap: 1.5rem;
+  --section-y: clamp(5rem, 3.6rem + 5.6vw, 8rem);
+  --container: 1320px;
+  --header-h: 60px;
+  --btn-h: 56px;
+  --mbar-h: 64px;
+}
+
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; --btn-h: 52px; }
+}

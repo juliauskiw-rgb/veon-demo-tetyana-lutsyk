@@ -1,0 +1,73 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallButton from "./CallButton.astro";
+import { tiers, formatPrice, NOTE, contacts } from "../data/site";
+---
+<Section id="obladnannya" class="section layer layer--brand equip" label="Обладнання">
+  <div class="container">
+    <div class="section__head equip__head">
+      <h2>Обладнання: 16 апаратів від поверхні шкіри до SMAS</h2>
+      <p class="equip__news">Ultherapy Prime уже в нашому центрі.</p>
+      <p>Апарати згруповано за глибиною дії: угорі — діагностика поверхні, унизу — SMAS.</p>
+    </div>
+
+    <ol class="tiers">
+      {tiers.map((t, i) => (
+        <li class={`tier tier--${t.id}`} style={`--d:${i + 1}`} data-tier>
+          <h3 class="tier__name">{t.name}</h3>
+          <ul class="tier__list">
+            {t.devices.map((d, k) => (
+              <li class="dev" data-extra={k > 1 ? "true" : undefined}>
+                <span class="dev__name">{d.name}</span>
+                {d.note && <span class="dev__note">{d.note}</span>}
+                {d.price && <span class="dev__price num">{d.price.label}: від {formatPrice(d.price.from)} грн</span>}
+              </li>
+            ))}
+          </ul>
+          {t.devices.length > 2 && (
+            <button type="button" class="tier__more" aria-expanded="false" hidden>Показати всі ({t.devices.length})</button>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <div class="section__foot">
+      <CallButton label="Запитати про процедуру" />
+      <FutureLink note={NOTE}>Усе обладнання</FutureLink>
+      <p class="hours">{contacts.hoursLine}</p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .equip__head h2 { max-width: 20ch; text-wrap: balance; }
+  .section__head .equip__news { font-family: var(--font-display); font-size: var(--fs-3); line-height: 1.15; color: var(--color-accent-dark); }
+
+  .tiers { list-style: none; margin: 0; padding: 0; counter-reset: tier; }
+  .tier { display: grid; gap: 1rem; padding: 1.75rem 0 2rem; border-top: calc(var(--d) * 1px) solid color-mix(in srgb, var(--color-on-dark) calc(18% + var(--d) * 8%), transparent); }
+  .tier__name { font-size: var(--fs-4); }
+  .tier__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .875rem 2rem; }
+  .dev { display: grid; align-content: start; gap: .125rem; min-width: 0; }
+  .dev__name { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-4); line-height: 1.2; }
+  .dev__note, .dev__price { font-size: var(--fs-6); }
+  .tier__more { white-space: nowrap; justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 500 var(--fs-6)/1.2 var(--font-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .tier--smas .dev__name { font-size: var(--fs-2); line-height: 1.05; }
+  .tier--smas .dev__note { font-size: var(--fs-4); }
+
+  @media (max-width: 767px) {
+    :global(.js) .tier:not(.is-open) .dev[data-extra] { display: none; }
+  }
+  @media (min-width: 768px) {
+    .tier__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tier__more { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .tier { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; }
+    .tier__name { grid-column: 1 / span 4; }
+    .tier--care .tier__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tier__list { grid-column: 5 / span 8; }
+    .tier--smas { padding-bottom: 0; }
+    .tier--smas .tier__list { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -1,0 +1,9 @@
+---
+// Client logo (C-F016) kept as is: the TL monogram with its wordmark, drawn through a mask so it takes the layer's text colour.
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<span class:list={["logo", cls]} role="img" aria-label="Tetyana Lutsyk, Aesthetic Medical Center"></span>
+<style>
+  .logo { display: block; aspect-ratio: 289 / 115; width: var(--logo-w, 132px); background-color: currentColor; -webkit-mask: url("/img/logo-tl-mask.png") center / contain no-repeat; mask: url("/img/logo-tl-mask.png") center / contain no-repeat; }
+</style>

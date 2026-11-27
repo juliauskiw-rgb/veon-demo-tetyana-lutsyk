@@ -1,0 +1,12 @@
+---
+// Primary action: a real call. Same look and the same words in every block (ux/demo-home.md §10.4).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+interface Props { label?: string; rec?: string; class?: string; }
+const { label = "Зателефонувати", rec = "U-R003", class: cls } = Astro.props;
+---
+<a class:list={["btn btn--primary", cls]} href={contacts.tel} data-rec={rec}>
+  <Icon name="phone" />
+  <span class="btn__text">{label}</span>
+  <Icon name="arrow" class="btn__arrow" />
+</a>

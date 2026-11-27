@@ -1,0 +1,70 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallButton from "./CallButton.astro";
+import { problems, NOTE, contacts } from "../data/site";
+---
+<Section id="problemy" class="section layer layer--surface problems" rec="U-R005" label="З чим звертаються">
+  <div class="container">
+    <div class="section__head">
+      <h2>З чим звертаються</h2>
+      <p>Оберіть напрям і знайдіть свій запит.</p>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Напрями">
+        {problems.map((g, i) => (
+          <button class="tabs__tab" role="tab" type="button" id={`tab-${g.id}`} aria-controls={`panel-${g.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{g.label}</button>
+        ))}
+      </div>
+      {problems.map((g, i) => (
+        <div class="tabs__panel" role="tabpanel" id={`panel-${g.id}`} aria-labelledby={`tab-${g.id}`} data-active={i === 0 ? "true" : "false"}>
+          <h3 class="tabs__nojs">{g.label}</h3>
+          <ul class="voice-list">
+            {g.items.map((t, k) => <li style={`--k:${k}`}><FutureLink note={NOTE} class="voice">{t}</FutureLink></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="section__foot">
+      <CallButton />
+      <a class="link" href="#poslugy">Ціни від</a>
+      <FutureLink note={NOTE} class="problems__all">Усі проблеми</FutureLink>
+      <p class="hours">{contacts.hoursLine}</p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .tabs__list { display: none; }
+  .tabs__nojs { font-size: var(--fs-3); margin: 2rem 0 1rem; }
+  :global(.js) .tabs__list { display: flex; gap: clamp(1.25rem, 4vw, 3rem); border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent); margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem); overflow-x: auto; scrollbar-width: none; }
+  :global(.js) .tabs__nojs { display: none; }
+  :global(.js) .tabs__panel[data-active="false"] { display: none; }
+  .tabs__tab { position: relative; min-height: 56px; padding: 0 0 .75rem; border: 0; background: none; color: var(--color-muted); font: 500 var(--fs-3)/1.1 var(--font-display); cursor: pointer; white-space: nowrap; transition: color var(--dur-fast) var(--ease-out); }
+  .tabs__tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--color-accent-light); transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease-out); }
+  .tabs__tab:hover { color: var(--color-ink); }
+  .tabs__tab[aria-selected="true"] { color: var(--color-ink); }
+  .tabs__tab[aria-selected="true"]::after { transform: scaleX(1); }
+
+  .voice-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem 2.5rem; }
+  .voice-list li { min-width: 0; }
+  .voice-list :global(.voice) { font-family: var(--font-voice); font-style: italic; font-weight: 400; font-size: var(--fs-voice); line-height: 1.2; padding-block: .5rem; color: var(--color-ink); }
+  .voice-list :global(.voice .future-link__note) { left: 0; transform: translate(0, -4px); }
+  .voice-list :global(.voice:hover .future-link__note), .voice-list :global(.voice:focus-visible .future-link__note) { transform: translate(0, 0); }
+
+  /* Effect 3: list change, new rows fade in with a short rise */
+  @keyframes rows-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  :global(.js) .tabs__panel.is-entering li { animation: rows-in 240ms var(--ease-out) both; animation-delay: calc(var(--k) * 30ms); }
+
+  @media (max-width: 374px) {
+    .tabs__tab { font-size: var(--fs-4); }
+  }
+  @media (min-width: 768px) {
+    .voice-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .tabs__panel.is-entering li { animation: none; }
+  }
+</style>
